@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 775" role="img" aria-labelledby="title desc">
+  <title id="title">TimeCapsule — архитектура Amazon VPC, ЛР 3</title>
+  <desc id="desc">Пользователи обращаются к веб-серверу через Internet Gateway и Elastic IP. Администратор входит по SSH через bastion. PostgreSQL находится в приватной подсети. Приватная зона Route 53 разрешает имя базы. Временный NAT Gateway показан пунктиром.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6Z" fill="#334155"/></marker>
+    <style>
+      text{font:15px Arial,sans-serif;fill:#172339} .heading{font-weight:bold;font-size:17px} .small{font-size:13px} .label{font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+      .resource{fill:#fff;stroke:#527197;stroke-width:1.5;rx:8} .edge{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#arrow)} .temp{stroke:#a45116;stroke-dasharray:7 5} .dns{stroke:#7659a8;stroke-dasharray:3 4}
+    </style>
+  </defs>
+  <rect width="1200" height="775" fill="#fff"/>
+  <rect x="20" y="130" width="1160" height="605" rx="14" fill="#f8fafc" stroke="#698095"/>
+  <text x="40" y="157" class="heading">AWS Cloud · Europe (Frankfurt) · eu-central-1</text>
+  <rect x="45" y="177" width="1110" height="535" rx="12" fill="#fff" stroke="#496f50" stroke-width="2"/>
+  <text x="65" y="202" class="heading">timecapsule-dev-vpc · 10.8.0.0/16</text>
+  <rect x="70" y="250" width="510" height="440" rx="10" fill="#f8fafc" stroke="#a2afbf"/>
+  <rect x="620" y="250" width="510" height="440" rx="10" fill="#f8fafc" stroke="#a2afbf"/>
+  <text x="90" y="276" class="heading">Зона eu-central-1a</text><text x="640" y="276" class="heading">Зона eu-central-1b</text>
+  <rect x="90" y="290" width="470" height="190" rx="9" fill="#eaf4ff" stroke="#9dc0e5"/>
+  <rect x="640" y="290" width="470" height="190" rx="9" fill="#eaf4ff" stroke="#9dc0e5"/>
+  <rect x="90" y="510" width="470" height="155" rx="9" fill="#eaf6ed" stroke="#8abf96"/>
+  <rect x="640" y="510" width="470" height="155" rx="9" fill="#eaf6ed" stroke="#8abf96"/>
+  <text x="105" y="314">timecapsule-dev-public-a · 10.8.0.0/24</text><text x="655" y="314">timecapsule-dev-public-b · 10.8.1.0/24</text>
+  <text x="105" y="534">timecapsule-dev-private-a · 10.8.10.0/24</text><text x="655" y="534">timecapsule-dev-private-b · 10.8.11.0/24</text>
+  <text x="655" y="567" class="small">Резервная подсеть, без экземпляров</text>
+  <rect x="105" y="27" width="240" height="53" class="resource"/><text x="120" y="58" class="heading">Пользователи · браузер</text>
+  <rect x="455" y="27" width="260" height="53" class="resource"/><text x="470" y="58" class="heading">Компьютер администратора</text>
+  <rect x="865" y="27" width="220" height="53" class="resource"/><text x="880" y="58" class="heading">GitHub · исходный код</text>
+  <path d="M715 53H865" class="edge"/><text x="790" y="45" text-anchor="middle" class="small">Git</text>
+  <rect x="452" y="95" width="266" height="49" class="resource"/><text x="585" y="116" text-anchor="middle" class="heading">timecapsule-dev-igw</text><text x="585" y="134" text-anchor="middle" class="small">Internet Gateway</text>
+  <path d="M225 80V119H452" class="edge"/><text x="280" y="111" class="small">HTTP</text>
+  <path d="M585 80V95" class="edge"/><text x="599" y="91" class="small">SSH · 22</text>
+  <rect x="115" y="352" width="245" height="103" class="resource"/>
+  <text x="128" y="375" class="heading">timecapsule-dev-web</text><text x="128" y="396" class="small">Laravel · EC2 · 10.8.0.157</text><text x="128" y="415" class="small">SG: timecapsule-dev-web-sg</text><text x="128" y="434" class="small">timecapsule-dev-app-eip · 52.59.70.172</text>
+  <rect x="780" y="352" width="290" height="103" class="resource"/>
+  <text x="795" y="375" class="heading">timecapsule-dev-bastion</text><text x="795" y="396" class="small">EC2 · 10.8.1.166 · публичный IPv4</text><text x="795" y="415" class="small">SG: timecapsule-dev-bastion-sg</text><text x="795" y="434" class="small">TCP/22 из двух разрешённых /32</text>
+  <rect x="115" y="554" width="300" height="92" class="resource"/>
+  <text x="128" y="577" class="heading">timecapsule-dev-db</text><text x="128" y="598" class="small">PostgreSQL 16 · 10.8.10.194 · без публичного IPv4</text><text x="128" y="619" class="small">SG: timecapsule-dev-db-sg</text>
+  <rect x="366" y="352" width="175" height="57" class="resource temp"/>
+  <text x="379" y="374" class="small">timecapsule-dev-nat-a</text><text x="379" y="394" class="small">Временный NAT + EIP</text>
+  <rect x="770" y="177" width="360" height="58" class="resource dns"/>
+  <text x="784" y="200" class="heading">Route 53 · timecapsule.internal</text><text x="784" y="221" class="small">A: db → 10.8.10.194 · TTL 60 · зона связана с VPC</text>
+  <path d="M470 144V224H232V352" class="edge"/><text x="245" y="239" class="label">HTTP · 80 через EIP</text>
+  <path d="M690 144V237H924V352" class="edge"/><text x="938" y="270" class="label">SSH · 22</text>
+  <path d="M780 431H620V469H328V455" class="edge"/><text x="477" y="464" class="label">ProxyJump · SSH 22</text>
+  <path d="M925 455V498H585V577H415" class="edge"/><text x="676" y="492" class="label">ProxyJump · SSH 22</text>
+  <path d="M200 455V554" class="edge"/><text x="209" y="500" class="label">PostgreSQL · TCP/5432</text>
+  <path d="M415 618H518V409" class="edge temp"/><path d="M453 352V333H545V144" class="edge temp"/>
+  <path d="M315 352V340H746V207H770" class="edge dns"/><text x="627" y="336" class="label">Приватный DNS</text>
+  <text x="45" y="758" class="small">timecapsule-dev-public-rt: 0.0.0.0/0 → IGW · timecapsule-dev-private-rt: только local · оранжевый пунктир: временный выход через NAT</text>
+</svg>
