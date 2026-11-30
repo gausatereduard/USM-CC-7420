@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">TimeCapsule — архитектура ЛР4</title>
+  <desc id="desc">В регионе Frankfurt веб-сервер EC2 с IAM-ролью записывает и удаляет вложения в приватном бакете S3 вне VPC. Браузер получает ссылку от приложения и скачивает файл напрямую из S3. PostgreSQL остаётся в приватной подсети, доступ администратора по SSH идёт через bastion.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker>
+    <marker id="s3-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#176652"/></marker>
+    <style>
+      text{font:15px Arial,sans-serif;fill:#172339}.heading{font-size:18px;font-weight:bold}.small{font-size:13px}.resource{fill:#fff;stroke:#527197;stroke-width:1.5}.edge{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#arrow)}.s3{fill:none;stroke:#176652;stroke-width:2.5;marker-end:url(#s3-arrow)}.label{font-size:13px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#fff"/>
+  <rect x="20" y="105" width="1160" height="520" rx="14" fill="#f8fafc" stroke="#698095"/>
+  <text x="40" y="134" class="heading">AWS Cloud · Europe (Frankfurt) · eu-central-1</text>
+  <rect x="48" y="185" width="758" height="416" rx="12" fill="#fff" stroke="#496f50" stroke-width="2"/>
+  <text x="66" y="212" class="heading">timecapsule-dev-vpc · 10.8.0.0/16</text>
+  <text x="76" y="252" class="heading">eu-central-1a</text>
+  <text x="505" y="252" class="heading">eu-central-1b</text>
+  <rect x="72" y="270" width="380" height="168" rx="9" fill="#eaf4ff" stroke="#9dc0e5"/>
+  <rect x="500" y="270" width="280" height="168" rx="9" fill="#eaf4ff" stroke="#9dc0e5"/>
+  <rect x="72" y="468" width="380" height="110" rx="9" fill="#eaf6ed" stroke="#8abf96"/>
+  <rect x="500" y="468" width="280" height="110" rx="9" fill="#eaf6ed" stroke="#8abf96"/>
+  <text x="87" y="293">public-a · 10.8.0.0/24</text><text x="515" y="293">public-b · 10.8.1.0/24</text>
+  <text x="87" y="490">private-a · 10.8.10.0/24</text><text x="515" y="490">private-b · 10.8.11.0/24</text>
+  <text x="515" y="522" class="small">Резервная подсеть, без экземпляров</text>
+  <rect x="95" y="22" width="245" height="48" rx="8" class="resource"/><text x="112" y="52" class="heading">Пользователь · браузер</text>
+  <rect x="500" y="22" width="240" height="48" rx="8" class="resource"/><text x="518" y="52" class="heading">Администратор · SSH</text>
+  <rect x="327" y="153" width="208" height="35" rx="8" class="resource"/><text x="341" y="175" class="small">Internet Gateway · публичный вход</text>
+  <rect x="94" y="315" width="330" height="66" rx="8" class="resource"/>
+  <text x="108" y="339" class="heading">timecapsule-dev-web</text><text x="108" y="361" class="small">Laravel · EC2 · 10.8.0.157 · Elastic IP 52.59.70.172</text>
+  <rect x="94" y="397" width="330" height="28" rx="8" class="resource"/><text x="108" y="416" class="small">IAM instance profile · timecapsule-dev-app-role</text>
+  <path d="M260 381V397" stroke="#527197" stroke-width="2"/>
+  <rect x="525" y="315" width="230" height="66" rx="8" class="resource"/>
+  <text x="540" y="339" class="heading">timecapsule-dev-bastion</text><text x="540" y="361" class="small">EC2 · SSH ProxyJump</text>
+  <rect x="94" y="504" width="330" height="58" rx="8" class="resource"/>
+  <text x="108" y="526" class="heading">timecapsule-dev-db</text><text x="108" y="548" class="small">PostgreSQL · db.timecapsule.internal (Route 53)</text>
+  <rect x="854" y="306" width="292" height="112" rx="10" fill="#e9f8f0" stroke="#176652" stroke-width="2"/>
+  <text x="870" y="333" class="heading">Amazon S3 · приватный бакет</text>
+  <text x="870" y="356" class="small">timecapsule-dev-uploads-gedu</text>
+  <text x="870" y="379" class="small">Префикс uploads/ · только HTTPS</text>
+  <text x="870" y="400" class="small">Версионирование · Lifecycle</text>
+  <path d="M185 70V169H327" class="edge"/><path d="M327 179H205V315" class="edge"/>
+  <text x="83" y="230" class="label">HTTP · приложение отвечает 302</text>
+  <path d="M620 70V170H535" class="edge"/><path d="M535 180H640V315" class="edge"/>
+  <path d="M525 352H424" class="edge"/><text x="473" y="370" text-anchor="middle" class="label">SSH</text>
+  <path d="M738 381V448H467V532H424" class="edge"/><text x="537" y="451" class="label">SSH · ProxyJump к БД</text>
+  <path d="M154 381H82V534H94" class="edge"/><text x="102" y="455" class="label">PostgreSQL · TCP/5432</text>
+  <path d="M424 328H475V230H830V335H854" class="s3"/><text x="665" y="225" class="label">PutObject / DeleteObject · HTTPS</text>
+  <path d="M340 45H410V87H1000V306" class="s3"/><text x="1014" y="207" class="label">HTTPS GET</text><text x="1014" y="225" class="label">подписанный URL</text><text x="1014" y="243" class="label">браузер → S3</text>
+</svg>
